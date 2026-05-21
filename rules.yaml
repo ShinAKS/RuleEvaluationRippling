@@ -1,0 +1,35 @@
+per_expense_rules:
+  - name: NoRestaurantOver100
+    type: threshold
+    field: amount_usd
+    operator: ">"
+    value: 100
+    when:
+      field: vendor_type
+      value: "restaurant"
+
+  - name: NoBlockedExpenseTypes
+    type: field_blocklist
+    field: expense_type
+    blocked_values:
+      - airfare
+      - entertainment
+
+  - name: NoExpenseOver250
+    type: threshold
+    field: amount_usd
+    operator: ">"
+    value: 250
+
+trip_rules:
+  - name: TripTotalUnder2000
+    type: trip_aggregate_threshold
+    operator: ">"
+    value: 2000
+
+  - name: TripMealsUnder200
+    type: trip_aggregate_threshold
+    filter_field: vendor_type
+    filter_value: "restaurant"
+    operator: ">"
+    value: 200

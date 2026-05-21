@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/ayush/workplace/RuleEvaluationRippling/expense_validator/models /Users/ayush/workplace/RuleEvaluationRippling/expense_validator/rules && ls /Users/ayush/workplace/RuleEvaluationRippling/)",
+      "Bash(python main.py)",
+      "Bash(python3 -c \"import yaml; print\\('yaml ok'\\)\")",
+      "Bash(pip3 install *)",
+      "Bash(python3 main.py)"
+    ],
+    "additionalDirectories": [
+      "/Users/ayush/workplace/RuleEvaluationRippling/expense_validator"
+    ]
+  }
+}
